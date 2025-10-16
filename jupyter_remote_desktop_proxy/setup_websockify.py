@@ -5,6 +5,12 @@ from shutil import which
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+def get_icon_path():
+    return os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), 'icons', 'tux.svg'
+    )
+
+
 def setup_websockify():
     vncserver = which('vncserver')
     if not vncserver:
@@ -59,7 +65,7 @@ def setup_websockify():
         # We want the launcher entry to point to /desktop/, not to /desktop-websockify/
         # /desktop/ is the user facing URL, while /desktop-websockify/ now *only* serves
         # websockets.
-        "launcher_entry": {"title": "Desktop", "path_info": "desktop"},
+        "launcher_entry": {"title": "Desktop", "path_info": "desktop", "icon_path": get_icon_path()},
         "unix_socket": True,
         "raw_socket_proxy": True,
     }

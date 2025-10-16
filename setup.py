@@ -99,4 +99,7 @@ setup(
             ],
         ),
     ],
+    package_data={
+        'jupyter_remote_desktop_proxy': ['icons/tux.svg'],
+    },
 )
